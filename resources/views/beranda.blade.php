@@ -37,7 +37,7 @@
             </div>
             <h3 class="font-semibold text-gray-800">Mudah & Cepat</h3>
             <p class="text-gray-500 text-sm mt-1">
-                Proses pengajuan beasiswa sederhana dan dapat dilakukan kapan saja
+                Proses pengajuan beasiswa dilakukan sesuai dengan pembukaan seleksi KIP Pengganti
             </p>
         </div>
 
@@ -88,9 +88,9 @@
                         2
                     </div>
                 </div>
-                <h4 class="font-semibold text-gray-800">Verifikasi</h4>
+                <h4 class="font-semibold text-gray-800">Seleksi & Klasifikasi</h4>
                 <p class="text-gray-500 text-sm mt-1">
-                    Tim kami akan memverifikasi kelengkapan dokumen Anda
+                Data pengajuan akan diproses dan diklasifikasikan oleh sistem sebagai bahan pertimbangan
                 </p>
             </div>
 
@@ -118,6 +118,7 @@
             <i class="bi bi-file-earmark-text text-blue-500 text-3xl mb-2"></i>
             <h3 class="text-2xl font-semibold text-gray-800">145</h3>
             <p class="text-gray-500 text-sm">Total Pengajuan</p>
+            <p class="text-gray-500 text-sm">(Data ilustrasi)</p>
         </div>
 
         <div class="bg-white rounded-xl shadow p-6 text-center border">

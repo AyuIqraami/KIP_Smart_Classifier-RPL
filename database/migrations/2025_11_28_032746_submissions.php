@@ -27,7 +27,8 @@ return new class extends Migration
             $table->string('sktm')->nullable();
             $table->string('prestasi')->nullable();
             $table->string('bukti_prestasi')->nullable();
-            $table->enum('status', ['Menunggu', 'Diterima', 'Ditolak'])->default('Menunggu');
+            // $table->enum('status', ['Menunggu', 'Diterima', 'Ditolak'])->default('Menunggu');
+            $table->enum('status', ['Menunggu','Diklasifikasi','Diterima','Ditolak'])->default('Menunggu');
             $table->foreignId('mahasiswas_id')->constrained('mahasiswas')->onDelete('cascade');
             $table->timestamps();
         });

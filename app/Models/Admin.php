@@ -10,6 +10,7 @@ class Admin extends Model
         'nama',
         'nidn',
         'jenis_kelamin',
+        'users_id',   // ⬅️ TAMBAHKAN INI
     ];
 
     public function user()

@@ -31,4 +31,10 @@ class Submission extends Model
     {
         return \Database\Factories\DataTrainingFactory::new();
     }
+
+    public function classification()
+    {
+        return $this->hasOne(Classification::class);
+    }
+
 }

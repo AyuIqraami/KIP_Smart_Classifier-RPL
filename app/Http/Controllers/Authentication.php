@@ -12,28 +12,37 @@ use Illuminate\Support\Facades\Hash;
 class Authentication extends Controller
 {
     public function login(Request $request)
-    {
-        $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|min:6'
-        ], [
-            'email.required' => 'Email wajib diisi.',
-            'email.email' => 'Format email tidak valid. Gunakan tanda @.',
-            'password.required' => 'Password wajib diisi.',
-            'password.min' => 'Password minimal 6 karakter.'
-        ]);
+{
+    $request->validate([
+        'email' => 'required|email',
+        'password' => 'required|min:6'
+    ]);
 
-        $credentials = $request->only('email', 'password');
+    $credentials = $request->only('email', 'password');
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
-            return redirect('/beranda')->with('success', 'Berhasil Login');
+    if (Auth::attempt($credentials)) {
+
+        $request->session()->regenerate();
+
+        $role = Auth::user()->role;
+
+        // Redirect sesuai role
+        if ($role === 'admin') {
+            return redirect()->route('admin.dashboard')
+                ->with('success', 'Berhasil Login sebagai Admin');
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password salah.',
-        ]);
+        if ($role === 'mahasiswa') {
+            return redirect()->route('mahasiswa.beranda')
+                ->with('success', 'Berhasil Login');
+        }
     }
+
+    return back()->withErrors([
+        'email' => 'Email atau password salah.',
+    ]);
+}
+
 
     public function register(Request $request)
     {
